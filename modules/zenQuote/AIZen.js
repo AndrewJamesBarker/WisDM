@@ -20,23 +20,25 @@ const keywordArray = [
 ];
 
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: process.env.OPENAI_API_KEY || "missing",
 });
 
 async function getQuoteAndAiKeyword(keywordRequest) {
   try {
-    // OpenAI API call
-    const response = await openai.chat.completions.create({
-      model: "gpt-3.5-turbo",
-      messages: [
-        { role: "user", content: keywordRequest },
-        { role: "user", content: `${keywordArray}` },
-      ],
-      temperature: 0.2,
-    });
-
-    const openaiData = response; // Directly use response instead of `.json()` in openai@4.x
-    const keyword = openaiData.choices[0].message.content;
+    let keyword = "";
+    try {
+      const response = await openai.chat.completions.create({
+        model: "gpt-5.4-mini",
+        messages: [
+          { role: "user", content: keywordRequest },
+          { role: "user", content: `${keywordArray}` },
+        ],
+      });
+      keyword = response.choices[0].message.content || "";
+    } catch (aiError) {
+      // Fall back to a random keyword so the user still gets a quote
+      console.error("OpenAI request failed:", aiError.status, aiError.message);
+    }
 
     let cleanedKeyword = keywordSelect(keyword);
 

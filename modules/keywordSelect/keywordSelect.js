@@ -1,6 +1,6 @@
 function keywordSelect(sentence) {
   
-  let keywords = ["anxiety","change","choice","confidence","courage","dreams","exellence","failure","fairness","fear","forgiveness","freedom","future","happiness","inpiration","kindness","leadership","life","living","love","pain","past","success","time","today","truth","work"];
+  let keywords = ["anxiety","change","choice","confidence","courage","dreams","excellence","failure","fairness","fear","forgiveness","freedom","future","happiness","inspiration","kindness","leadership","life","living","love","pain","past","success","time","today","truth","work"];
 
   let narrowed = [];
   for (let i = 0; i < keywords.length; i++) {
